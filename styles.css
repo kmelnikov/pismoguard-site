@@ -33,3 +33,12 @@ label { display:block; font-size:13px; font-weight:600; margin-top:12px; }
 input[type="email"], input[type="text"], select { width:100%; padding:10px 12px; border:1px solid #cbd5e1; border-radius:8px; margin-top:4px; font-size:14px; background:#fff; color:var(--ink); }
 .chk { font-weight:400; color:var(--muted); display:flex; gap:8px; align-items:flex-start; }
 .status { font-size:13px; font-weight:600; margin-top:10px; min-height:20px; }
+.meta-os-banner { max-width:740px; margin:0 auto 24px; padding:18px 20px; border-radius:14px; border:1px solid #bfdbfe; background:#eff6ff; text-align:left; }
+.meta-os-banner.hidden { display:none; }
+.meta-os-title { margin:0 0 6px; font-weight:800; font-size:15px; color:#1e3a8a; }
+.meta-os-sub { margin:0 0 12px; font-size:14px; color:var(--muted); }
+.meta-os-actions { display:flex; gap:10px; flex-wrap:wrap; }
+.meta-os-btn { padding:9px 16px; font-size:14px; }
+.meta-os-btn.is-selected { background:var(--primary); color:#fff; border-color:var(--primary); }
+.meta-os-btn:disabled { opacity:.75; cursor:default; }
+.meta-os-status { margin:10px 0 0; font-size:13px; font-weight:600; color:#166534; min-height:18px; }

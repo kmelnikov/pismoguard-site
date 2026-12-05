@@ -159,10 +159,45 @@ async function handleSubmit(ev, ui, ctx, trackEvent) {
   }
 }
 
+const META_OS_LABELS = {
+  windows: { event: "meta_os_windows", label: "Windows" },
+  macos: { event: "meta_os_macos", label: "macOS" },
+  both: { event: "meta_os_both", label: "Windows + macOS" },
+};
+
+function bindMetaOsBanner(ctx, trackEvent) {
+  const banner = document.getElementById("meta-os-banner");
+  if (!banner || ctx.attr.bridge !== "meta_form_bridge") return;
+  banner.classList.remove("hidden");
+  const statusEl = document.getElementById("meta-os-status");
+  const buttons = Array.from(banner.querySelectorAll("[data-office-os]"));
+  let answered = false;
+
+  for (const btn of buttons) {
+    btn.addEventListener("click", () => {
+      if (answered) return;
+      const spec = META_OS_LABELS[btn.dataset.officeOs];
+      if (!spec) return;
+      answered = true;
+      trackEvent(spec.event);
+      for (const other of buttons) {
+        const picked = other === btn;
+        other.disabled = true;
+        other.setAttribute("aria-pressed", String(picked));
+        other.classList.toggle("is-selected", picked);
+      }
+      if (statusEl) {
+        statusEl.textContent = `Dziękujemy! Zapisaliśmy wybór (${spec.label}) — bez cookies i bez ponownego podawania danych.`;
+      }
+    });
+  }
+}
+
 function initLanding() {
   const ctx = { sid: createEphemeralSid(), attr: parseAttribution(window.location.search) };
   const trackEvent = createTracker(ctx);
   trackEvent("lp_view");
+  bindMetaOsBanner(ctx, trackEvent);
   bindVideoTelemetry(trackEvent);
   bindModalAndForm(ctx, trackEvent);
 }

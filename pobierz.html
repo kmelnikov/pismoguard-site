@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pobierz PismoGuard na Windows 11 — Pilotaż offline (3 sprawdzenia gratis)</title>
+  <meta name="description" content="Pobierz podpisany instalator PismoGuard_Setup.exe na Windows 11. 100% offline w Windows AppContainer, bez hasła administratora, bez karty płatniczej — wbudowany pozew próbny + 3 pełne sprawdzenia gratis." />
+  <link rel="canonical" href="https://pismoguard.melnikov.pl/pobierz.html" />
+  <link rel="icon" href="icon.png" />
+  <link rel="apple-touch-icon" href="icon.png" />
+  <meta property="og:title" content="Pobierz PismoGuard na Windows 11 (100% offline)" />
+  <meta property="og:description" content="Instalator PismoGuard_Setup.exe dla polskich kancelarii procesowych. Wbudowany pozew próbny + 3 pełne sprawdzenia własnych spraw gratis." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://pismoguard.melnikov.pl/pobierz.html" />
+  <meta property="og:site_name" content="PismoGuard" />
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    .dl-hero { padding: 52px 0 44px; text-align: center; background: linear-gradient(180deg, #f8fafc, #ffffff); }
+    .dl-card {
+      max-width: 740px;
+      margin: 26px auto 0;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 26px;
+      text-align: left;
+      box-shadow: 0 10px 28px rgba(15, 23, 42, 0.06);
+    }
+    .dl-card.is-ready { border-color: #93c5fd; }
+    .dl-card.is-pending { border-color: #fcd34d; background: #fffbeb; }
+    .dl-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 14px; }
+    .dl-badge { display: inline-block; padding: 5px 12px; border-radius: 999px; font-size: 12.5px; font-weight: 700; }
+    .dl-badge.ready { background: #dcfce7; color: #166534; }
+    .dl-badge.pending { background: #fef3c7; color: #92400e; }
+    .dl-meta { display: grid; gap: 8px 18px; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); font-size: 13.5px; color: var(--muted); margin: 14px 0 18px; }
+    .dl-meta strong { color: var(--ink); }
+    .dl-actions { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
+    .dl-btn-link { text-decoration: none; display: inline-flex; align-items: center; justify-content: center; gap: 8px; }
+    .dl-btn-link[aria-disabled="true"] { pointer-events: none; opacity: 0.55; background: #64748b; border-color: #64748b; }
+    .dl-pending-note { margin: 14px 0 0; font-size: 14px; color: #92400e; font-weight: 600; }
+    .sha-box {
+      margin-top: 18px;
+      padding: 14px 16px;
+      border-radius: 10px;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      font-size: 13px;
+    }
+    .sha-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin-top: 6px; }
+    .sha-code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 12.5px;
+      word-break: break-all;
+      color: var(--ink);
+      background: #eef2ff;
+      padding: 6px 9px;
+      border-radius: 6px;
+      flex: 1 1 360px;
+    }
+    .sha-cmd { margin-top: 10px; font-size: 12.5px; color: var(--muted); }
+    .sha-cmd code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; background: #e2e8f0; padding: 2px 6px; border-radius: 4px; color: var(--ink); }
+    .copy-btn { padding: 7px 12px; font-size: 12.5px; }
+    .callout {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--primary);
+      border-radius: 12px;
+      padding: 20px 22px;
+      margin-top: 20px;
+    }
+    .callout h3 { margin-top: 0; font-size: 17px; }
+    .callout ol, .callout ul { padding-left: 18px; margin: 10px 0 0; font-size: 14px; color: var(--muted); }
+    .callout li + li { margin-top: 6px; }
+    .feedback-box {
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      border-radius: 14px;
+      padding: 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+    .feedback-box h3 { margin: 0 0 6px; }
+    .feedback-box p { margin: 0; font-size: 14px; color: var(--muted); max-width: 600px; }
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+  <header class="nav">
+    <div class="wrap nav-inner">
+      <a href="index.html" class="logo" style="color:var(--ink);text-decoration:none;">PismoGuard</a>
+      <div class="nav-links">
+        <a href="index.html">Strona główna</a>
+        <a href="#instrukcja">Instrukcja 60 s</a>
+        <a href="#smartscreen">SmartScreen i podpis</a>
+        <a href="#wymagania">Wymagania</a>
+        <a href="#kontakt">Uwagi z pilotażu</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="dl-hero">
+      <div class="wrap">
+        <div class="pill" id="pilot-pill">🔒 Pilotaż Windows 11 · 100% offline · 3 sprawdzenia gratis bez karty</div>
+        <h1>Pobierz PismoGuard na Windows 11</h1>
+        <p class="lead">
+          Podpisany instalator desktopowy dla polskich kancelarii procesowych.
+          Instaluje się bez hasła administratora, działa w trybie samolotowym (Windows AppContainer) i zawiera wbudowany pozew próbny oraz <strong>3 pełne sprawdzenia własnych spraw</strong> bez karty płatniczej.
+        </p>
+
+        <div id="download-card" class="dl-card is-pending" aria-live="polite">
+          <div class="dl-head">
+            <div>
+              <strong style="font-size:18px;" id="dl-filename">PismoGuard_Setup.exe</strong>
+              <span style="color:var(--muted);font-size:14px;margin-left:8px;" id="dl-version">v0.1.0 · Windows 11 (64-bit)</span>
+            </div>
+            <span id="dl-badge" class="dl-badge pending">Finalizacja podpisu Certum</span>
+          </div>
+
+          <div class="dl-meta">
+            <div><strong>Rozmiar:</strong> <span id="dl-size">9,4 MB</span></div>
+            <div><strong>Podpis cyfrowy:</strong> <span id="dl-signer">Konstantin Melnikov (Certum Code Signing)</span></div>
+            <div><strong>Lokalna baza offline:</strong> <span id="dl-registry">2026-12-14 (ISAP/ELI · SAOS · CBOSA)</span></div>
+            <div><strong>Wymagane uprawnienia:</strong> Bez hasła administratora</div>
+          </div>
+
+          <div class="dl-actions">
+            <a id="download-exe-btn" class="btn primary dl-btn-link" href="#" aria-disabled="true" download>
+              Instalator w trakcie podpisywania Certum
+            </a>
+            <a id="waitlist-fallback-link" class="btn secondary dl-btn-link" href="index.html">
+              Powiadom mnie po publikacji
+            </a>
+          </div>
+
+          <p id="dl-pending-note" class="dl-pending-note">
+            Trwa finalizacja podpisu cyfrowego Certum Code Signing — podpisany instalator PismoGuard_Setup.exe pojawi się tutaj natychmiast po wydaniu certyfikatu.
+          </p>
+
+          <div id="sha-box" class="sha-box hidden">
+            <strong>Weryfikacja integralności pliku (SHA-256):</strong>
+            <div class="sha-row">
+              <code id="sha256-value" class="sha-code"></code>
+              <button type="button" id="copy-sha-btn" class="btn secondary copy-btn">Kopiuj SHA-256</button>
+            </div>
+            <div class="sha-cmd">
+              Sprawdź lokalnie w PowerShell: <code>Get-FileHash .\PismoGuard_Setup.exe -Algorithm SHA256</code>
+              <span id="copy-sha-status" style="margin-left:8px;color:#166534;font-weight:700;"></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="trust-bar">
+          <span>🔒 Zero chmury — 0 B ruchu w Monitorze Zasobów</span>
+          <span>📂 Oryginały akt tylko do odczytu</span>
+          <span>🧹 Czyste odinstalowanie 1 kliknięciem</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="instrukcja" class="section alt">
+      <div class="wrap">
+        <h2>Pierwsze sprawdzenie w 60 sekund</h2>
+        <div class="steps">
+          <div class="step">
+            <strong>1. Zainstaluj bez działu IT (30 s)</strong>
+            <p>Uruchom <code>PismoGuard_Setup.exe</code>. Program instaluje się w folderze użytkownika (<code>%LOCALAPPDATA%\PismoGuard</code>) — bez uprawnień administratora i bez wtyczek do Worda.</p>
+          </div>
+          <div class="step">
+            <strong>2. Wyłącz Wi-Fi (opcjonalny test zaufania)</strong>
+            <p>Przed sprawdzeniem akt możesz włączyć tryb samolotowy. Silnik weryfikacji (<code>pismoguard-worker.exe</code> + <code>PDFium</code>) działa w izolowanym Windows AppContainer bez dostępu do sieci.</p>
+          </div>
+          <div class="step">
+            <strong>3. Kliknij «Sprawdź przykład» lub upuść sprawę</strong>
+            <p>Wbudowany pozew próbny nie zużywa limitu. Następnie przeciągnij folder z własnym <code>.docx</code> i załącznikami PDF — dostaniesz raport PDF oraz kopię <code>[PODGLĄD_UWAG]</code> do Worda.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="smartscreen" class="section">
+      <div class="wrap">
+        <h2>Podpis cyfrowy Certum i ekran Windows SmartScreen</h2>
+        <div class="callout">
+          <h3>Co zrobić, jeśli Windows wyświetli niebieskie okno «System Windows ochronił ten komputer»?</h3>
+          <p class="small-legal" style="margin:0;">
+            Nowy certyfikat <strong>Certum Standard Code Signing</strong> buduje reputację Microsoft SmartScreen przez pierwsze kilkanaście instalacji. To normalne zjawisko dla nowego programu — zanim uruchomisz instalator, możesz samodzielnie zweryfikować wydawcę:
+          </p>
+          <ol>
+            <li>Kliknij prawym przyciskiem na <code>PismoGuard_Setup.exe</code> → <strong>Właściwości</strong> → zakładka <strong>Podpisy cyfrowe</strong> i upewnij się, że podpisujący to <strong>Konstantin Melnikov</strong> (wystawca: <strong>Certum</strong>).</li>
+            <li>Opcjonalnie porównaj skrót <code>SHA-256</code> z wartością podaną u góry tej strony.</li>
+            <li>W oknie SmartScreen kliknij <strong>Więcej informacji</strong> → <strong>Uruchom mimo to</strong>.</li>
+          </ol>
+          <details id="smartscreen-details" style="margin-top:12px;">
+            <summary style="cursor:pointer;font-weight:700;font-size:14px;color:var(--primary);">Jak potwierdzić 0 bajtów ruchu sieciowego w Zaporze Windows?</summary>
+            <ul>
+              <li>Dodaj regułę wychodzącą blokującą <code>pismoguard-worker.exe</code> oraz <code>pismoguard-pdf.exe</code> w Zaporze Windows Defender — weryfikacja zakończy się bez błędu.</li>
+              <li>Program nie zmienia oryginalnych plików spraw; tworzy osobną kopię <code>[PODGLĄD_UWAG]</code> i raport PDF, a kopie robocze możesz skasować 1 przyciskiem.</li>
+            </ul>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section id="wymagania" class="section alt">
+      <div class="wrap">
+        <h2>Wymagania i zasady wersji pilotażowej</h2>
+        <div class="grid">
+          <div class="card">
+            <h3>Wymagania sprzętowe</h3>
+            <p>Windows 11 (64-bit, x64), ok. 40 MB wolnego miejsca na dysku, brak wymaganych uprawnień administratora i brak połączenia z internetem podczas pracy.</p>
+          </div>
+          <div class="card">
+            <h3>Co jest w wersji testowej (0 zł)</h3>
+            <p>Nielimitowane sprawdzenia wbudowanego pozwu próbnego oraz <strong>3 pełne sprawdzenia własnych spraw</strong> (raport PDF/HTML + kopia Word z komentarzami, ze znakiem wodnym <em>Wersja testowa</em>).</p>
+          </div>
+          <div class="card">
+            <h3>Po pilotażu (bez zobowiązań)</h3>
+            <p>Program nie pobiera karty i nie przedłuża się automatycznie. Jeśli zechcesz korzystać dalej, aktywujesz licencję plikiem <code>.lic</code> bez reinstalacji. Odinstalowanie: <em>Ustawienia → Aplikacje → PismoGuard</em>.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="kontakt" class="section">
+      <div class="wrap">
+        <div class="feedback-box">
+          <div>
+            <h3>Uwagi z pilotażu — bezpośredni kontakt z twórcą</h3>
+            <p>
+              Zauważyłeś fałszywy alarm, problem z odczytem PDF lub brakującą regułę? Napisz 2 zdania — poprawki trafiają do kolejnego wydania w ciągu 24–48 h.
+              <strong>Ważne (RODO): nie załączaj akt klientów w e-mailu</strong> — wystarczy krótki opis lub zrzut ekranu z zamazanymi danymi.
+            </p>
+          </div>
+          <a id="pilot-feedback-btn" class="btn primary dl-btn-link" href="mailto:pismoguard@melnikov.pl?subject=Pilota%C5%BC%20PismoGuard%20Windows%20v0.1.0">
+            Wyślij uwagę z pilotażu
+          </a>
+        </div>
+
+        <div class="small-legal" style="margin-top:28px;">
+          <p>
+            <strong>Prywatność tej strony (bez cookies):</strong> strona nie używa plików cookie, <code>localStorage</code> ani pikseli zewnętrznych. Jedynie anonimowe zdarzenia pobrania (odsłona strony, kliknięcie przycisku pobrania, kopiowanie SHA-256) z parametrami UTM są rejestrowane w celu oceny pilotażu (art. 6 ust. 1 lit. f RODO).
+          </p>
+          <p>
+            <a href="index.html">Strona główna</a> · <a href="regulamin.html">Regulamin (B2B / § 23e KEA)</a> · <a href="polityka-prywatnosci.html">Polityka prywatności (RODO)</a> · Kontakt: <a href="mailto:pismoguard@melnikov.pl">pismoguard@melnikov.pl</a>
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="pobierz.js"></script>
+</body>
+</html>

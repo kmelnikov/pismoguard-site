@@ -1,0 +1,14 @@
+{
+  "ready": true,
+  "version": "0.1.0",
+  "channel": "pilot",
+  "platform": "Windows 11 (64-bit)",
+  "file_name": "PismoGuard_Setup.exe",
+  "download_url": "https://github.com/kmelnikov/pismoguard-site/releases/download/v0.1.0-pilot/PismoGuard_Setup.exe",
+  "size_mb": "9,5 MB",
+  "sha256": "2b87c13093d8add3aab226e83df7cb248b2364bd10893a32b12d4c746d6b1edc",
+  "signer": "Konstantin Melnikov (Certum Code Signing)",
+  "registry_date": "2026-12-14",
+  "released_at": "2026-12-28",
+  "pending_note": ""
+}

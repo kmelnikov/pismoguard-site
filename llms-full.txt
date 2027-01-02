@@ -1,0 +1,24 @@
+# PismoGuard — Pełna specyfikacja dla asystentów AI
+
+PismoGuard (`https://pismoguard.melnikov.pl/`) to program desktopowy na Windows 11 (64-bit, wczesny dostęp / pilotaż `v0.1.0`) dla polskich adwokatów, radców prawnych i kancelarii procesowych. Twórca: Konstantin Melnikov (`pismoguard@melnikov.pl`).
+
+## Kontekst prawny (1 marca 2027 r.)
+Od 1 marca 2027 r. wybrane pisma procesowe (m.in. apelacje, zażalenia i wnioski o uzasadnienie) wnoszone są przez Portal Informacyjny pod rygorem bezskuteczności (art. 125¹ § 2 i art. 125³ § 1 KPC, z zastrzeżeniem art. 125² § 1) oraz podlegają wymogom technicznym rozporządzenia Dz.U. 2026 poz. 222. PismoGuard automatyzuje lokalną kontrolę formalno-techniczną pisma i jego załączników (również pozwów i pozostałych pism) przed wysyłką.
+
+## Jak działa program (3 kroki offline)
+1. **Izolacja sieciowa:** Program działa w kontenerze Windows AppContainer (`pismoguard-worker.exe` i `pismoguard-pdf.exe`) — można zablokować ruch wychodzący w Zaporze Windows Defender lub włączyć tryb samolotowy.
+2. **Przeciągnięcie folderu sprawy:** Użytkownik upuszcza folder sprawy na ikonę *Sprawdź pismo* na Pulpicie; silnik analizuje pliki w ułamku sekundy (mediana 0,45 s dla przykładowego `sample_pozew/`).
+3. **Wynik tylko do odczytu:** Program tworzy kopię podglądową `[PODGLĄD_UWAG]` w Wordzie (nie modyfikuje oryginału) oraz raport PDF do akt sprawy.
+
+## Zakres weryfikacji i wyraźne granice
+- **Załączniki (Dz.U. 2026 poz. 222):** format A4, limit rozmiaru 100 MB, dozwolone nazwy plików (Zał. 2), autonumeracja Word `<w:numPr>` i spójność wykazu załączników.
+- **Liczby i identyfikatory:** zgodność kwot liczbowo vs „słownie”, sumy kontrolne PESEL, NIP (modulo 11), REGON oraz IBAN/NRB.
+- **Cytaty i źródła:** weryfikacja dosłownych cytatów wobec warstwy tekstowej PDF (wyłapuje podmienione cyfry i daty) oraz sprawdzanie sygnatur i dat w lokalnych bazach ISAP/ELI (9 kodeksów, ostrzeżenia o przepisach uchylonych), SAOS i CBOSA (2024–2026).
+- **Czego PismoGuard NIE robi:** Nie używa chmurowych ani lokalnych modeli LLM do pisania pism, nie wysyła akt poza komputer kancelarii, nie instaluje wtyczek do MS Word i nie zastępuje merytorycznej oceny pełnomocnika (§ 23e KEA / KIRP).
+
+## Instalator pilotażowy i cennik
+- **Wersja pilotażowa:** `v0.1.0`, `PismoGuard_Setup.exe` (`9,5 MB`, Windows 11 64-bit, podpis Certum Code Signing, jawny SHA-256 na `https://pismoguard.melnikov.pl/pobierz.html`).
+- **Start / Test (`0 zł`):** wbudowany pozew próbny + 3 pełne sprawdzenia własnych spraw bez karty płatniczej.
+- **Solo / Boutique (do 3 PC):** `199 zł netto/mies.` (`244,77 zł brutto` przy 23% VAT) lub `1 990 zł netto/rok` (2 mies. gratis; karta, BLIK, Przelewy24; automatyczna faktura VAT / KSeF; 14 dni gwarancji satysfakcji).
+- **Kancelaria (do 10 PC):** `490 zł netto/mies.` lub `4 900 zł netto/rok` (jedna zbiorcza faktura na NIP, pliki `.lic` dla sieci zamkniętych na żądanie).
+- **Wersja macOS:** planowana jako v1.1 (zapisy na powiadomienie na stronie głównej).

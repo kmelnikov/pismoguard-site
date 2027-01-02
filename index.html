@@ -14,6 +14,89 @@
   <meta property="og:url" content="https://pismoguard.melnikov.pl/" />
   <meta property="og:site_name" content="PismoGuard" />
   <link rel="stylesheet" href="styles.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "PismoGuard",
+        "inLanguage": "pl",
+        "applicationCategory": "BusinessApplication",
+        "operatingSystem": "Windows 11 (64-bit)",
+        "softwareVersion": "0.1.0",
+        "url": "https://pismoguard.melnikov.pl/",
+        "downloadUrl": "https://pismoguard.melnikov.pl/pobierz.html",
+        "description": "Program desktopowy 100% offline na Windows 11 dla polskich kancelarii procesowych. Weryfikuje załączniki do Portalu Informacyjnego (art. 125¹ § 2 KPC, Dz.U. 2026 poz. 222), kwoty słownie, PESEL/NIP/IBAN, dosłowne cytaty PDF i daty orzeczeń bez wysyłania akt do chmury.",
+        "offers": [
+          {
+            "@type": "Offer",
+            "name": "Start / Test (3 sprawdzenia gratis)",
+            "price": "0",
+            "priceCurrency": "PLN",
+            "url": "https://pismoguard.melnikov.pl/pobierz.html"
+          },
+          {
+            "@type": "Offer",
+            "name": "Solo / Boutique (do 3 PC, netto/mies.)",
+            "price": "199",
+            "priceCurrency": "PLN",
+            "url": "https://pismoguard.melnikov.pl/#cennik"
+          },
+          {
+            "@type": "Offer",
+            "name": "Kancelaria (do 10 PC, netto/mies.)",
+            "price": "490",
+            "priceCurrency": "PLN",
+            "url": "https://pismoguard.melnikov.pl/#cennik"
+          }
+        ],
+        "author": {
+          "@type": "Person",
+          "name": "Konstantin Melnikov"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "inLanguage": "pl",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Czy PismoGuard wysyła akta spraw do chmury lub wymaga umowy powierzenia RODO?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Nie. Program działa w 100% lokalnie w izolacji sieciowej Windows AppContainer (0 bajtów ruchu w Monitorze Zasobów), dzięki czemu akta nie opuszczają komputera kancelarii i nie jest wymagana umowa powierzenia z art. 28 RODO."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Jakie błędy przed 1 marca 2027 r. (Dz.U. 2026 poz. 222) sprawdza PismoGuard?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Sprawdza format A4, limit 100 MB, dozwolone nazwy plików (Zał. 2), autonumerację Word i wykaz załączników, a także rozjazdy kwot słownie, sumy kontrolne PESEL/NIP/REGON/IBAN, dosłowne cytaty z warstwy tekstowej PDF oraz lokalne bazy ISAP/ELI, SAOS i CBOSA."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Czy PismoGuard używa AI/LLM do generowania pism lub instaluje wtyczki do Worda?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Nie. PismoGuard nie generuje treści pism przez modele LLM, nie instaluje wtyczek do MS Word i nie zastępuje osobistej oceny prawnej pełnomocnika (§ 23e KEA / KIRP)."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Ile kosztuje PismoGuard i czy można go przetestować bez karty?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Wersja testowa jest bezpłatna (wbudowany pozew próbny oraz 3 pełne sprawdzenia własnych spraw bez karty). Planowane stawki po premierze: Solo/Boutique do 3 PC — 199 zł netto/mies. (1 990 zł/rok), Kancelaria do 10 PC — 490 zł netto/mies. (4 900 zł/rok), z automatyczną fakturą VAT / KSeF."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
   <style>
     .video-slot {
       margin-top: 24px;

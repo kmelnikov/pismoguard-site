@@ -1,0 +1,26 @@
+# PismoGuard
+
+> Program desktopowy na Windows 11 (100% offline, wczesny dostęp / pilotaż) dla polskich kancelarii procesowych. Przed wysyłką przez Portal Informacyjny sprawdza załączniki (Dz.U. 2026 poz. 222, art. 125¹ § 2 KPC od 1 marca 2027 r.), kwoty słownie, PESEL/NIP/IBAN, dosłowne cytaty z PDF oraz daty orzeczeń — bez wysyłania akt do chmury.
+
+## Najważniejsze fakty
+- **Kategoria:** Lokalny audyt formalno-techniczny pism procesowych i załączników (LegalTech dla Polski)
+- **Platforma:** Windows 11 (64-bit), instalator `PismoGuard_Setup.exe` (`9,5 MB`, wersja pilotażowa `v0.1.0`, podpisany certyfikatem Certum Code Signing, instalacja bez hasła administratora)
+- **Bezpieczeństwo i RODO:** Izolacja sieciowa Windows AppContainer, 0 bajtów ruchu podczas analizy akt, brak chmury, brak potrzeby umowy powierzenia z art. 28 RODO, brak wtyczek do MS Word
+- **Czego NIE robi:** Nie generuje treści pism przez LLM i nie zastępuje osobistej oceny prawnej pełnomocnika (§ 23e KEA / KIRP)
+- **Zakres kontroli:**
+  - Załączniki do Portalu Informacyjnego (Dz.U. 2026 poz. 222): format A4, limit 100 MB, nazwy plików (Zał. 2), autonumeracja Word `<w:numPr>`, wykaz załączników
+  - Kwoty „słownie” oraz sumy kontrolne PESEL, NIP (mod 11), REGON, IBAN/NRB
+  - Dosłowne cytaty z warstwy tekstowej załączników PDF (wyłapywanie podmienionych cyfr i dat)
+  - Lokalne bazy offline ISAP/ELI (9 kodeksów), SAOS oraz wybrane orzeczenia CBOSA (2024–2026)
+- **Planowany cennik:**
+  - Start / Test (`0 zł`): wbudowany pozew próbny + 3 pełne sprawdzenia własnych spraw bez karty
+  - Solo / Boutique (do 3 PC): `199 zł netto/mies.` lub `1 990 zł netto/rok` (Faktura VAT / KSeF, 14 dni gwarancji satysfakcji)
+  - Kancelaria (do 10 PC): `490 zł netto/mies.` lub `4 900 zł netto/rok`
+
+## Strony i zasoby
+- [Strona główna i demo 45 s](https://pismoguard.melnikov.pl/): Zakres audytu, 4 dowody techniczne offline, cennik i zapis na wczesny dostęp.
+- [Pobierz wersję pilotażową (Windows 11)](https://pismoguard.melnikov.pl/pobierz.html): Podpisany instalator `PismoGuard_Setup.exe`, suma SHA-256 i instrukcja uruchomienia w 60 s.
+- [Checklista apelacji i Portalu Informacyjnego 2027 (PDF)](https://pismoguard.melnikov.pl/checklista-apelacja-2027.pdf): 1-stronicowa lista kontrolna przed 1 marca 2027 r.
+- [Regulamin](https://pismoguard.melnikov.pl/regulamin.html) | [Polityka prywatności (RODO)](https://pismoguard.melnikov.pl/polityka-prywatnosci.html)
+- [Pełna dokumentacja dla asystentów AI](https://pismoguard.melnikov.pl/llms-full.txt)
+- **Kontakt:** `pismoguard@melnikov.pl`
